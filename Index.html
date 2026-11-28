@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halloween Check</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1b0f22;--bone:#efe6d2;--candle:#e9a23b;--blood:#9b1c1c}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:var(--ink);color:var(--bone);
+  font-family:'IM Fell English',Georgia,serif}
+body{display:grid;place-items:center;
+  background:radial-gradient(circle at 50% 40%,#3b2142 0,var(--ink) 62%)}
+
+main{text-align:center;padding:24px;max-width:600px;transition:opacity .6s}
+main.gone{opacity:0;pointer-events:none}
+.glow{position:fixed;left:50%;top:40%;width:60vmin;height:60vmin;translate:-50% -50%;
+  background:radial-gradient(circle,rgba(233,162,59,.28),transparent 65%);
+  animation:flicker 3.1s infinite;pointer-events:none}
+h1{font-weight:400;font-size:clamp(2.4rem,9vw,4.4rem);line-height:1.1;letter-spacing:.01em;
+  text-shadow:0 0 28px rgba(233,162,59,.45);margin-bottom:2.2rem}
+.row{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+button{font:inherit;font-size:1.3rem;color:var(--bone);background:transparent;
+  border:2px solid var(--bone);border-radius:999px;padding:.7em 1.6em;cursor:pointer;
+  transition:background .2s,color .2s,box-shadow .2s}
+button:hover{background:var(--candle);border-color:var(--candle);color:var(--ink);
+  box-shadow:0 0 24px rgba(233,162,59,.6)}
+button:focus-visible{outline:3px solid var(--candle);outline-offset:4px}
+.note{margin-top:2.4rem;font-style:italic;font-size:.95rem;opacity:.6}
+
+#scare{position:fixed;inset:0;background:#000;display:none;z-index:10;
+  place-items:center;overflow:hidden}
+#scare.on{display:grid}
+#vid{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+#vid.show{display:block}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+#face{width:min(100vw,92vh*.8);height:auto;opacity:0;transform:scale(.4)}
+#face.show{opacity:1;animation:boom .09s ease-out forwards,shake .08s .09s 18 alternate}
+#flash.hit{animation:hit .25s ease-out}
+#after{position:absolute;inset:0;display:none;place-items:center;text-align:center;padding:24px;
+  background:radial-gradient(circle,#3b2142,var(--ink) 70%)}
+#after.on{display:grid}
+#after h2{font-weight:400;font-size:clamp(2.2rem,8vw,3.6rem);margin-bottom:1.6rem}
+
+@keyframes flicker{0%,100%{opacity:1}8%{opacity:.7}14%{opacity:1}38%{opacity:.8}52%{opacity:1}71%{opacity:.65}80%{opacity:1}}
+@keyframes boom{to{transform:scale(1.12)}}
+@keyframes shake{from{transform:scale(1.12) translate(-14px,8px) rotate(-1.2deg)}to{transform:scale(1.16) translate(14px,-8px) rotate(1.2deg)}}
+@keyframes hit{0%{opacity:.9}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){
+  .glow{animation:none}
+  #face.show{animation:none;transform:scale(1.05)}
+  #flash.hit{animation:none}
+}
+</style>
+</head>
+<body>
+<div class="glow"></div>
+
+<main id="main">
+  <h1>Do you like Halloween?</h1>
+  <div class="row">
+    <button type="button" data-go>Yes, I love it</button>
+    <button type="button" data-go>No, not really</button>
+  </div>
+  <p class="note">Sound on. Sudden loud noise and flashing ahead.</p>
+</main>
+
+<section id="scare" aria-live="assertive">
+  <svg id="face" viewBox="0 0 400 500" role="img" aria-label="A pale grinning face with wide-open eyes">
+    <defs>
+      <radialGradient id="bg" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#2b0a0a"/><stop offset="1" stop-color="#000"/></radialGradient>
+      <radialGradient id="skin" cx="50%" cy="42%" r="65%"><stop offset="0" stop-color="#fbfbf8"/><stop offset=".75" stop-color="#e3e3dc"/><stop offset="1" stop-color="#7d7d78"/></radialGradient>
+    </defs>
+    <rect width="400" height="500" fill="url(#bg)"/>
+    <path d="M10 500 Q30 400 130 382 L270 382 Q370 400 390 500Z" fill="#cfcfcf"/>
+    <path d="M60 240 Q30 50 200 36 Q370 50 340 240 Q330 110 200 100 Q70 110 60 240Z" fill="#0c0c0c"/>
+    <ellipse cx="200" cy="248" rx="120" ry="152" fill="url(#skin)"/>
+    <path d="M80 215 Q92 88 200 96 Q308 88 320 215 Q296 142 254 152 Q222 118 190 152 Q130 130 80 215Z" fill="#0c0c0c"/>
+    <ellipse cx="148" cy="226" rx="44" ry="38" fill="#050505"/><ellipse cx="252" cy="226" rx="44" ry="38" fill="#050505"/>
+    <ellipse cx="148" cy="226" rx="31" ry="26" fill="#fff"/><ellipse cx="252" cy="226" rx="31" ry="26" fill="#fff"/>
+    <circle cx="148" cy="226" r="8" fill="#000"/><circle cx="252" cy="226" r="8" fill="#000"/>
+    <path d="M196 262 Q200 292 188 300 M204 262 Q200 292 212 300" stroke="#9c9c96" stroke-width="3" fill="none"/>
+    <path d="M86 306 Q200 462 314 306 Q200 372 86 306Z" fill="#1a0505"/>
+    <path d="M86 306 L62 282 M314 306 L338 282" stroke="#555" stroke-width="5" stroke-linecap="round"/>
+    <g fill="#fff">
+      <polygon points="108,324 126,334 118,372"/><polygon points="134,338 154,346 146,390"/>
+      <polygon points="162,346 182,350 174,398"/><polygon points="190,350 212,350 201,402"/>
+      <polygon points="220,350 240,346 228,398"/><polygon points="248,346 268,338 256,390"/>
+      <polygon points="274,334 292,324 282,372"/>
+    </g>
+  </svg>
+  <video id="vid" src="jeff.mp4" playsinline preload="auto"></video>
+  <div id="flash"></div>
+  <div id="after">
+    <div>
+      <h2>Gotcha. Happy Halloween! 🎃</h2>
+      <button type="button" id="again">Scare me again</button>
+    </div>
+  </div>
+</section>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const main = $('main'), scare = $('scare'), face = $('face'), flash = $('flash'), after = $('after');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let ac, busy = false, timers = [], vidOk = false;
+  const vid = $('vid');
+  vid.addEventListener('canplaythrough', () => vidOk = true);
+  vid.addEventListener('error', () => vidOk = false);
+  vid.addEventListener('ended', () => { if (busy) end(); });
+
+  const ctx = () => {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    if (ac.state === 'suspended') ac.resume();
+    return ac;
+  };
+  const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+
+  function noise(a, sec) {
+    const b = a.createBuffer(1, a.sampleRate * sec, a.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    const s = a.createBufferSource(); s.buffer = b; return s;
+  }
+
+  // low rising drone to build dread
+  function drone(a, dur) {
+    const o = a.createOscillator(), f = a.createBiquadFilter(), g = a.createGain();
+    o.type = 'sawtooth'; o.frequency.value = 46;
+    f.type = 'lowpass'; f.frequency.value = 150;
+    g.gain.setValueAtTime(0, a.currentTime);
+    g.gain.linearRampToValueAtTime(.28, a.currentTime + dur);
+    o.connect(f); f.connect(g); g.connect(a.destination); o.start();
+    return () => { g.gain.setTargetAtTime(0, a.currentTime, .02); o.stop(a.currentTime + .3); };
+  }
+
+  function thump(a, t, vol) {
+    const o = a.createOscillator(), g = a.createGain();
+    o.frequency.setValueAtTime(75, t); o.frequency.exponentialRampToValueAtTime(34, t + .15);
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + .22);
+    o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + .25);
+  }
+
+  // quiet creak used as the fake-out
+  function creak(a) {
+    const t = a.currentTime, o = a.createOscillator(), g = a.createGain(), f = a.createBiquadFilter();
+    o.type = 'sawtooth'; o.frequency.setValueAtTime(210, t); o.frequency.exponentialRampToValueAtTime(95, t + .5);
+    f.type = 'bandpass'; f.frequency.value = 600; f.Q.value = 6;
+    g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(.1, t + .1); g.gain.linearRampToValueAtTime(0, t + .5);
+    o.connect(f); f.connect(g); g.connect(a.destination); o.start(t); o.stop(t + .55);
+  }
+
+  // synthesized scream: detuned saws + vibrato + noise, distorted and compressed
+  function scream(a) {
+    const t = a.currentTime;
+    const comp = a.createDynamicsCompressor(), master = a.createGain(), shaper = a.createWaveShaper();
+    const curve = new Float32Array(256);
+    for (let i = 0; i < 256; i++) curve[i] = Math.tanh((i / 128 - 1) * 7);
+    shaper.curve = curve; master.gain.value = .75;
+    shaper.connect(master); master.connect(comp); comp.connect(a.destination);
+
+    const env = a.createGain();
+    env.gain.setValueAtTime(0, t); env.gain.linearRampToValueAtTime(1, t + .015);
+    env.gain.setValueAtTime(1, t + .9); env.gain.exponentialRampToValueAtTime(.001, t + 1.8);
+    env.connect(shaper);
+
+    const lfo = a.createOscillator(), lfoGain = a.createGain();
+    lfo.frequency.value = 9; lfoGain.gain.value = 70; lfo.connect(lfoGain); lfo.start(t); lfo.stop(t + 1.9);
+
+    [0, 11, -9].forEach(det => {
+      const o = a.createOscillator();
+      o.type = 'sawtooth'; o.detune.value = det;
+      o.frequency.setValueAtTime(520, t);
+      o.frequency.exponentialRampToValueAtTime(1650, t + .22);
+      o.frequency.linearRampToValueAtTime(1250, t + 1.7);
+      lfoGain.connect(o.frequency);
+      o.connect(env); o.start(t); o.stop(t + 1.9);
+    });
+
+    const n = noise(a, 2), bp = a.createBiquadFilter(), ng = a.createGain();
+    bp.type = 'bandpass'; bp.frequency.value = 2800; bp.Q.value = .7;
+    ng.gain.setValueAtTime(.7, t); ng.gain.exponentialRampToValueAtTime(.001, t + 1.6);
+    n.connect(bp); bp.connect(ng); ng.connect(shaper); n.start(t);
+  }
+
+  function start() {
+    if (busy) return;
+    busy = true;
+    const a = ctx();
+    // unlock video playback inside the click (needed on iPhone/Safari)
+    vid.load();
+    vid.play().then(() => { vid.pause(); vid.currentTime = 0; }).catch(() => {});
+    main.classList.add('gone');
+    scare.classList.add('on');
+
+    const stopDrone = drone(a, 4);
+    const wait = 2600 + Math.random() * 2400;       // unpredictable timing
+    const t0 = a.currentTime + .3;
+    for (let i = 0; i < 8; i++) {                    // heartbeat
+      thump(a, t0 + i * .85, .5);
+      thump(a, t0 + i * .85 + .22, .35);
+    }
+
+    later(() => {                                    // fake-out: a glimpse, then nothing
+      creak(a);
+      if (!calm) { face.style.opacity = '.07'; face.style.transform = 'scale(.9)'; }
+      later(() => { face.style.opacity = ''; face.style.transform = ''; }, 90);
+    }, wait * .55);
+
+    later(() => {                                    // the real thing
+      stopDrone();
+      if (!calm) flash.classList.add('hit');
+      if (navigator.vibrate) navigator.vibrate([200, 60, 300]);
+      if (vidOk) {                                   // video scare (jeff.mp4)
+        vid.currentTime = 0; vid.classList.add('show');
+        vid.play().catch(() => { vid.classList.remove('show'); fallback(a); });
+      } else fallback(a);
+    }, wait);
+  }
+
+  function fallback(a) {                             // drawn face + synthesized scream
+    scream(a);
+    face.classList.add('show');
+    later(end, 1900);
+  }
+
+  function end() {
+    vid.pause(); vid.classList.remove('show');
+    face.classList.remove('show');
+    flash.classList.remove('hit');
+    after.classList.add('on');
+  }
+
+  function reset() {
+    timers.forEach(clearTimeout); timers = [];
+    after.classList.remove('on');
+    scare.classList.remove('on');
+    main.classList.remove('gone');
+    busy = false;
+  }
+
+  document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', start));
+  $('again').addEventListener('click', reset);
+})();
+</script>
+</body>
+</html>
